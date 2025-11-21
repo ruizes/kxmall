@@ -43,6 +43,20 @@ public class RiderDO extends SuperDO {
     @TableField("work_state")
     private Integer workState;
 
+    /*** 经度*/
+    private Double longitude;
+
+    /*** 纬度*/
+    private Double latitude;
+
+    /*** 当前负载（已接订单数）*/
+    @TableField("current_load")
+    private Integer currentLoad;
+
+    /*** 服务评分*/
+    @TableField("service_score")
+    private Double serviceScore;
+
     @TableField("gmt_update_user_id")
     private Long gmtUpdateUserId;
 
