@@ -8,6 +8,7 @@ import com.kxmall.market.core.annotation.param.NotNull;
 import com.kxmall.market.core.exception.ServiceException;
 import com.kxmall.market.data.dto.goods.SpuDTO;
 import com.kxmall.market.data.model.Page;
+import java.util.List;
 
 /**
  * 提供给app端口商品业务类
@@ -55,5 +56,10 @@ public interface GoodsService {
             @HttpParam(name = "couponId", type = HttpParamType.COMMON, description = "购物券id",valueDef = "0") Long couponId
             ) throws ServiceException;
 
+    @HttpMethod(description = "商品销量预测")
+    public List<com.kxmall.market.biz.service.goods.SalesPredictBizService.SalesPredictResult> predictSales(
+            @NotNull @HttpParam(name = "spuId", type = HttpParamType.COMMON, description = "商品Id") Long spuId,
+            @HttpParam(name = "predictDays", type = HttpParamType.COMMON, description = "预测天数", valueDef = "7") Integer predictDays
+            ) throws ServiceException;
 
 }
