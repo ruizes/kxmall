@@ -17,7 +17,7 @@ public interface AppraiseMapper extends BaseMapper<AppraiseDO> {
     public List<AppraiseResponseDTO> selectUserAllAppraise(@Param("userId")Long userId, @Param("offset")Integer offset, @Param("size")Integer size);
 
     //根据商品spu_id，分页获取所有评价
-    public List<AppraiseResponseDTO> selectSpuAllAppraise(@Param("spuId")Long spuId, @Param("offset")Integer offset, @Param("size")Integer size);
+    public List<AppraiseResponseDTO> selectSpuAllAppraise(@Param("spuId")Long spuId, @Param("offset")Integer offset, @Param("size")Integer size, @Param("state")Integer state);
 
     //根据评价ID，查询评价
     public AppraiseResponseDTO selectOneById(@Param("appraiseId") Long appraiseId);
