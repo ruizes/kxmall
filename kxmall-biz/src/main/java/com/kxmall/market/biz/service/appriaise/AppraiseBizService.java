@@ -31,14 +31,14 @@ public class AppraiseBizService {
     public static final String CA_APPRAISE_KEY = "CA_APPRAISE_";
 
     public Page<AppraiseResponseDTO> getSpuAllAppraise(Long spuId, Integer pageNo, Integer pageSize, Integer state) throws ServiceException {
-        String cacheKey = CA_APPRAISE_KEY + spuId + "_" + pageNo + "_" + pageSize;
+        String cacheKey = CA_APPRAISE_KEY + spuId + "_" + pageNo + "_" + pageSize + "_" + state;
         Page obj = cacheComponent.getObj(cacheKey, Page.class);
         if (obj != null) {
             return obj;
         }
         Integer count = appraiseMapper.selectCount(new EntityWrapper<AppraiseDO>().eq("spu_id", spuId).eq("state", state));
         Integer offset = pageSize * (pageNo - 1);
-        List<AppraiseResponseDTO> appraiseResponseDTOS = appraiseMapper.selectSpuAllAppraise(spuId, offset, pageSize);
+        List<AppraiseResponseDTO> appraiseResponseDTOS = appraiseMapper.selectSpuAllAppraise(spuId, offset, pageSize, state);
         for (AppraiseResponseDTO appraiseResponseDTO : appraiseResponseDTOS) {
             appraiseResponseDTO.setImgList(imgMapper.getImgs(BizType.COMMENT.getCode(), appraiseResponseDTO.getId()));
         }

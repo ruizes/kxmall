@@ -43,6 +43,9 @@ public class RiderDO extends SuperDO {
     @TableField("work_state")
     private Integer workState;
 
+    /*** 骑手评分*/
+    private Double score;
+
     @TableField("gmt_update_user_id")
     private Long gmtUpdateUserId;
 

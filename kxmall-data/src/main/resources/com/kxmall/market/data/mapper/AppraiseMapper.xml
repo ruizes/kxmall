@@ -57,6 +57,7 @@
             and a.spu_id = sp.id
             and a.sku_id = sk.id
             and a.spu_id = #{spuId}
+            and a.state = #{state}
         order by a.id desc
             limit #{offset},#{size}
     </select>
