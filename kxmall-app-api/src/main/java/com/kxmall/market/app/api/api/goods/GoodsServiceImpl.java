@@ -1,6 +1,7 @@
 package com.kxmall.market.app.api.api.goods;
 
 import com.kxmall.market.biz.service.goods.GoodsBizService;
+import com.kxmall.market.biz.service.goods.SalesPredictBizService;
 import com.kxmall.market.biz.service.groupshop.GroupShopBizService;
 import com.kxmall.market.core.exception.ServiceException;
 import com.kxmall.market.data.dto.goods.SpuDTO;
@@ -8,6 +9,7 @@ import com.kxmall.market.data.model.Page;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 
 /**
@@ -24,6 +26,9 @@ public class GoodsServiceImpl implements GoodsService {
 
     @Resource
     private GroupShopBizService groupShopBizService;
+
+    @Resource
+    private SalesPredictBizService salesPredictBizService;
 
     @Override
     public Page<SpuDTO> getGoodsPage(Integer pageNo, Integer pageSize, Long categoryId, String orderBy,Boolean isAsc, String title) throws ServiceException {
@@ -48,5 +53,10 @@ public class GoodsServiceImpl implements GoodsService {
     @Override
     public SpuDTO getGoodsByStorage(Long storageId, Long spuId, Long userId,Long activityId,Long couponId) throws ServiceException {
         return goodsBizService.getGoodsByStorage(storageId,spuId, userId,activityId,couponId);
+    }
+
+    @Override
+    public List<SalesPredictBizService.SalesPredictResult> predictSales(Long spuId, Integer predictDays) throws ServiceException {
+        return salesPredictBizService.predictSales(spuId, predictDays);
     }
 }
